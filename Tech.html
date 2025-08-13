@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Store Price List</title>
+<style>
+    body { font-family: Arial, sans-serif; margin:0; background:#f4f7fa; }
+    header { background:#2c3e50; color:white; text-align:center; padding:20px; }
+    nav { background:#34495e; display:flex; justify-content:center; flex-wrap:wrap; }
+    nav button { color:white; background:none; border:none; padding:12px 20px; cursor:pointer; font-weight:bold; font-size:16px; }
+    nav button:hover { background:#1abc9c; border-radius:5px; }
+    .container { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; padding:20px; }
+    .card { background:white; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); text-align:center; padding:15px; }
+    .card img { width:100%; height:180px; object-fit:contain; border-radius:8px; }
+    .card h3 { margin:10px 0 5px; }
+    .card p { font-size:14px; color:#555; }
+    .price { font-size:16px; margin-top:8px; }
+    .old-price { text-decoration:line-through; color:#888; margin-right:8px; }
+    .discount-price { color:#e67e22; font-weight:bold; }
+    .category { display:none; }
+    .active { display:grid; }
+    h2 { text-align:center; margin-top:30px; color:#34495e; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📱 Tech Store Price List</h1>
+    <p>All prices in LKR - 10% OFF Today!</p>
+</header>
+
+<nav>
+    <button onclick="showCategory('phones')">Phones</button>
+    <button onclick="showCategory('watches')">Watches</button>
+    <button onclick="showCategory('earphones')">Earphones</button>
+    <button onclick="showCategory('headphones')">Headphones</button>
+    <button onclick="showCategory('chargers')">Chargers</button>
+    <button onclick="showCategory('powerbanks')">Power Banks</button>
+</nav>
+
+<!-- Phones -->
+<div id="phones" class="container category active">
+    <div class="card">
+        <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-hero-202309?wid=470&hei=556&fmt=png-alpha&.v=1693907553951" alt="iPhone 15">
+        <h3>iPhone 15</h3>
+        <p>6.1" Display, A16 Bionic, 128GB Storage, 5G</p>
+        <p class="price"><span class="old-price">Rs. 250,000</span> <span class="discount-price">Rs. 225,000</span></p>
+    </div>
+</div>
+
+<!-- Watches -->
+<div id="watches" class="container category">
+    <div class="card">
+        <img src="https://m.media-amazon.com/images/I/71+Vkt+u1LL._AC_SX679_.jpg" alt="Apple Watch SE">
+        <h3>Apple Watch SE</h3>
+        <p>44mm Display, GPS, Fitness Tracking</p>
+        <p class="price"><span class="old-price">Rs. 75,000</span> <span class="discount-price">Rs. 67,500</span></p>
+    </div>
+</div>
+
+<!-- Earphones -->
+<div id="earphones" class="container category">
+    <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61SUj2aKoEL._AC_SX679_.jpg" alt="Apple AirPods Pro">
+        <h3>Apple AirPods Pro (2nd Gen)</h3>
+        <p>Noise Cancelling, Wireless Charging</p>
+        <p class="price"><span class="old-price">Rs. 89,000</span> <span class="discount-price">Rs. 80,100</span></p>
+    </div>
+</div>
+
+<!-- Headphones -->
+<div id="headphones" class="container category">
+    <div class="card">
+        <img src="https://m.media-amazon.com/images/I/71H0xF6nhJL._AC_SX679_.jpg" alt="Sony WH-1000XM4">
+        <h3>Sony WH-1000XM4</h3>
+        <p>Wireless Noise-Cancelling, 30h Battery Life</p>
+        <p class="price"><span class="old-price">Rs. 65,000</span> <span class="discount-price">Rs. 58,500</span></p>
+    </div>
+</div>
+
+<!-- Chargers -->
+<div id="chargers" class="container category">
+    <div class="card">
+        <img src="https://m.media-amazon.com/images/I/61+2q5K7dQL._AC_SX679_.jpg" alt="Fast Charger">
+        <h3>Fast Phone Charger 30W</h3>
+        <p>USB-C, Quick Charge, Compact Design</p>
+        <p class="price"><span class="old-price">Rs. 5,000</span> <span class="discount-price">Rs. 4,500</span></p>
+    </div>
+</div>
+
+<!-- Power Banks -->
+<div id="powerbanks" class="container category">
+    <div class="card">
+        <img src="https://m.media-amazon.com/images/I/71Gd3M+u-HL._AC_SX679_.jpg" alt="Anker Power Bank">
+        <h3>Anker Power Bank 20000mAh</h3>
+        <p>Fast Charging, USB-C, Dual Output</p>
+        <p class="price"><span class="old-price">Rs. 12,500</span> <span class="discount-price">Rs. 11,250</span></p>
+    </div>
+</div>
+
+<script>
+function showCategory(id){
+    const categories = document.querySelectorAll('.category');
+    categories.forEach(cat => cat.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
